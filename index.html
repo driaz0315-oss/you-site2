@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamLine & Downloader - Premium Video Platform</title>
+    <meta name="description" content="A premium video streaming and downloading platform. Experience high-quality videos and easily download your favorites.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-left">
+            <button class="icon-btn menu-btn" id="menuToggle">
+                <span class="material-icons-round">menu</span>
+            </button>
+            <div class="logo">
+                <span class="material-icons-round logo-icon">play_circle</span>
+                <span class="logo-text">StreamLine</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search for videos...">
+                <button class="search-btn">
+                    <span class="material-icons-round">search</span>
+                </button>
+            </div>
+            <button class="icon-btn desktop-mic">
+                <span class="material-icons-round">mic</span>
+            </button>
+        </div>
+
+        <div class="nav-right">
+            <button class="premium-btn" id="openDownloaderBtn">
+                <span class="material-icons-round">download</span>
+                <span>Downloader</span>
+            </button>
+            <button class="icon-btn">
+                <span class="material-icons-round">notifications</span>
+            </button>
+            <div class="user-avatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff&rounded=true" alt="Profile">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="sidebar-item active">
+                    <span class="material-icons-round">home</span>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="material-icons-round">explore</span>
+                    <span>Explore</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="material-icons-round">subscriptions</span>
+                    <span>Subscriptions</span>
+                </a>
+                
+                <div class="sidebar-divider"></div>
+                
+                <a href="#" class="sidebar-item">
+                    <span class="material-icons-round">video_library</span>
+                    <span>Library</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="material-icons-round">history</span>
+                    <span>History</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <span class="material-icons-round">thumb_up</span>
+                    <span>Liked Videos</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Categories Array -->
+            <div class="categories-bar">
+                <div class="category-pill active">All</div>
+                <div class="category-pill">Gaming</div>
+                <div class="category-pill">Music</div>
+                <div class="category-pill">Live</div>
+                <div class="category-pill">Mixes</div>
+                <div class="category-pill">Programming</div>
+                <div class="category-pill">Podcasts</div>
+                <div class="category-pill">Technology</div>
+                <div class="category-pill">News</div>
+                <div class="category-pill">Recently Uploaded</div>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="video-grid" id="videoGrid">
+                <!-- Videos will be injected here via JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Downloader Modal -->
+    <div class="modal-overlay" id="downloaderModal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2>Universal Video Downloader</h2>
+                <button class="icon-btn close-btn" id="closeDownloaderBtn">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Paste the link of the video you want to download. Supports high resolutions up to 4K.</p>
+                <div class="downloader-input-group">
+                    <input type="url" id="videoUrlInput" class="download-input" placeholder="Paste video URL here (e.g. https://...)">
+                    <button class="download-action-btn" id="fetchVideoBtn">
+                        <span class="material-icons-round">arrow_forward</span>
+                    </button>
+                </div>
+                
+                <!-- Result Area (hidden by default) -->
+                <div class="download-result" id="downloadResult" style="display: none;">
+                    <div class="result-video-info">
+                        <div class="result-thumb-wrapper">
+                            <img src="" id="resultThumb" alt="Video Thumbnail">
+                        </div>
+                        <div class="result-details">
+                            <h3 id="resultTitle">Video Title</h3>
+                            <p id="resultMeta">Channel Name • 10:45</p>
+                        </div>
+                    </div>
+                    
+                    <div class="download-options">
+                        <div class="option-card">
+                            <div class="option-info">
+                                <span class="quality">1080p</span>
+                                <span class="format">MP4 • 145 MB</span>
+                            </div>
+                            <button class="dl-btn">Download</button>
+                        </div>
+                        <div class="option-card">
+                            <div class="option-info">
+                                <span class="quality">720p</span>
+                                <span class="format">MP4 • 85 MB</span>
+                            </div>
+                            <button class="dl-btn">Download</button>
+                        </div>
+                        <div class="option-card audio-only">
+                            <div class="option-info">
+                                <span class="quality">Audio</span>
+                                <span class="format">MP3 • 12 MB</span>
+                            </div>
+                            <button class="dl-btn">Download</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loader -->
+                <div class="dl-loader" id="dlLoader" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Fetching video details...</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
